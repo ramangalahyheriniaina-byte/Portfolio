@@ -989,6 +989,25 @@ main#contenu > .section-contact .site-footer {
   transition: all 0.3s var(--ease);
 }
 
+.chips li.soft {
+  border-style: dashed;
+  color: var(--dim);
+}
+
+.skill-group h3::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-right: 10px;
+  vertical-align: middle;
+  background: var(--accent);
+}
+
+.skill-wide {
+  grid-column: span 2;
+}
+
 .chips li:hover {
   border-color: rgba(230, 126, 58, 0.4);
   color: var(--accent);
@@ -1196,6 +1215,12 @@ main#contenu > .section-contact .site-footer {
   }
 }
 
+@media (max-width: 640px) {
+  .skill-wide {
+    grid-column: auto;
+  }
+}
+
 @media (max-width: 960px) {
   .nav {
     position: fixed;
@@ -1312,6 +1337,10 @@ main#contenu > .section-contact .site-footer {
 
   .skills {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skill-wide {
+    grid-column: auto;
   }
 }
 
