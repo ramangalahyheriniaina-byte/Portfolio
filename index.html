@@ -195,20 +195,22 @@
             <h3 class="project-title">Application CRM &amp; Pipeline CI/CD</h3>
 
             <p class="project-desc">
-              <strong>Contexte :</strong> Projet de stage chez Eray Digital visant à moderniser le déploiement d'une application de gestion client.
+              <strong>Contexte :</strong> Projet de stage chez Eray Digital (15 juillet – 15 octobre 2026) : mise en place de la chaîne de déploiement d'une application CRM (React/TypeScript, Symfony, MySQL) développée par l'équipe de développement.
             </p>
 
             <ul class="project-list">
-              <li><strong>Défi :</strong> Eliminer les déploiements manuels et isoler les environnements d'exécution.</li>
-              <li><strong>Solution :</strong> Conteneurisation de l'application (Symfony/React) sous Docker avec Nginx et automatisation du pipeline via Jenkins.</li>
-              <li><strong>Résultat :</strong> Automatisation complète du déploiement à chaque push de code.</li>
+              <li><strong>Défi :</strong> Éliminer les déploiements manuels et isoler les environnements d'exécution du frontend, du backend et de la base de données.</li>
+              <li><strong>Solution :</strong> Conteneurisation du frontend, du backend et de la base MySQL avec Docker et Docker Compose, puis pipeline CI/CD Jenkins en 10 étapes : installation des dépendances, build, publication de 2 images sur Docker Hub, déploiement automatique sur Ubuntu (WSL) et migrations de base de données.</li>
+              <li><strong>Résultat :</strong> Déploiement automatisé de bout en bout, avec identifiants Docker Hub protégés par les credentials Jenkins et code versionné avec Git/GitHub.</li>
             </ul>
 
             <ul class="tags">
               <li>Symfony</li>
               <li>React</li>
+              <li>MySQL</li>
               <li>Docker</li>
-              <li>Nginx</li>
+              <li>Docker Compose</li>
+              <li>Docker Hub</li>
               <li>Jenkins</li>
             </ul>
 
@@ -236,9 +238,9 @@
             </p>
 
             <ul class="project-list">
-              <li><strong>Défi :</strong> Assurer la configuration uniforme des serveurs et le suivi de santé en temps réel.</li>
-              <li><strong>Solution :</strong> Automatisation du provisionnement via playbooks Ansible, orchestration Docker Compose et supervision Grafana/Prometheus.</li>
-              <li><strong>Résultat :</strong> Déploiement 100% reproductible avec métriques réseau et système centralisées.</li>
+              <li><strong>Défi :</strong> Assurer la configuration uniforme des serveurs, leur administration à distance sécurisée et le suivi de santé en temps réel.</li>
+              <li><strong>Solution :</strong> Réseau privé entre les 3 VM (IP fixes avec Netplan) et accès par clés SSH ; Nginx en reverse proxy vers une application Flask conteneurisée connectée à PostgreSQL (identifiants en variables d'environnement) ; automatisation Ansible (inventaire, commandes distantes, playbooks) et supervision Prometheus, Node Exporter et Grafana.</li>
+              <li><strong>Résultat :</strong> Déploiement reproductible avec métriques système centralisées dans Grafana.</li>
             </ul>
 
             <ul class="tags">
@@ -278,7 +280,7 @@
             <ul class="project-list">
               <li><strong>Défi :</strong> Bloquer les accès non autorisés tout en maintenant la fluidité inter-VLAN.</li>
               <li><strong>Solution :</strong> Segmentation du réseau en 3 zones (VLANs), filtrage strict par pare-feu FortiGate et configuration des règles NAT.</li>
-              <li><strong>Résultat :</strong> Isolation étanche des zones sensibles et validation par tests d'intrusion.</li>
+              <li><strong>Résultat :</strong> Isolation des zones sensibles, validée par des tests sur environnement virtualisé.</li>
             </ul>
 
             <ul class="tags">
@@ -324,13 +326,13 @@
             <h3 class="project-title">EduFlow — Plateforme de gestion scolaire</h3>
 
             <p class="project-desc">
-              <strong>Contexte :</strong> Projet de Licence 2 : application multi-plateforme pour gérer les années scolaires, classes, professeurs, matières et séances, avec trois rôles (admin, enseignant, étudiant).
+              <strong>Contexte :</strong> Projet d'école : plateforme web de gestion pédagogique (années scolaires, classes, cours, séances, notes, messagerie) avec analyse IA de programmes PDF, pour trois rôles (administrateur, enseignant, étudiant).
             </p>
 
             <ul class="project-list">
               <li><strong>Défi :</strong> Concevoir une application modulaire où authentification, gestion pédagogique et analyse de programmes évoluent indépendamment.</li>
-              <li><strong>Solution :</strong> Architecture en services (API Node/Express avec JWT, API FastAPI, service Flask d'analyse de PDF par IA Gemini), base PostgreSQL et frontend Flutter, conteneurisés avec Docker Compose et servis derrière Nginx.</li>
-              <li><strong>Résultat :</strong> Environnements de développement et de production lancés avec Docker Compose, healthchecks et authentification par rôles.</li>
+              <li><strong>Solution :</strong> Architecture en 5 services orchestrés avec Docker Compose : PostgreSQL 16, API d'authentification Node.js/Express (JWT), API FastAPI, service Flask d'analyse de PDF par IA (Gemini) et frontend Flutter Web. Nginx sert d'unique point d'entrée (frontend et 3 API), sans problème CORS.</li>
+              <li><strong>Résultat :</strong> Plateforme lancée en une commande (<code>docker compose up -d --build</code>), avec healthchecks, secrets en variables d'environnement, utilisateur non-root et configurations distinctes développement / production.</li>
             </ul>
 
             <ul class="tags">
@@ -344,7 +346,7 @@
               <li>JWT</li>
             </ul>
 
-            <a class="link-arrow" href="https://github.com/ramangalahyheriniaina-byte/VOTRE-REPO" target="_blank"
+            <a class="link-arrow" href="https://github.com/ramangalahyheriniaina-byte/EduFlow_Plateforme" target="_blank"
               rel="noopener noreferrer">
               Voir le code sur GitHub
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -437,21 +439,21 @@
               <span class="timeline-date">Octobre 2026</span>
               <div class="timeline-body">
                 <h3>Licence en informatique (Cloud &amp; DevOps)</h3>
-                <p>Grande École de l'Innovation Technologique (GE-IT) — Major de soutenance CRM.</p>
+                <p>Université GE-IT Andranomena — spécialité Infrastructure cloud et DevOps, soutenance le 20 octobre 2026.</p>
               </div>
             </li>
             <li>
-              <span class="timeline-date">Avril 2026</span>
+              <span class="timeline-date">20 – 24 avril 2026</span>
               <div class="timeline-body">
                 <h3>Formation certifiante en Cybersécurité</h3>
-                <p>Orange Digital Center — Analyse des risques et sécurisation des infrastructures.</p>
+                <p>Orange Digital Center (Gare Soarano) — bases de la sécurité réseau et des données.</p>
               </div>
             </li>
             <li>
-              <span class="timeline-date">Stage DevOps</span>
+              <span class="timeline-date">Juil. – Oct. 2026</span>
               <div class="timeline-body">
-                <h3>Automatisation &amp; Conteneurisation CRM</h3>
-                <p>Eray Digital — Mise en place de pipelines CI/CD Jenkins et conteneurs Docker.</p>
+                <h3>Stage DevOps — CI/CD &amp; conteneurisation CRM</h3>
+                <p>Eray Digital — Docker, Docker Compose et pipeline Jenkins en 10 étapes (3 mois).</p>
               </div>
             </li>
           </ol>
