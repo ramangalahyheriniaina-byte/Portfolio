@@ -465,7 +465,7 @@
 
 
     <!-- ===========
-         COMPÉTENCES
+         COMPÉTENCES (TOUTES LES CATÉGORIES EN CARTES BANNIÈRES AVEC CERCLE IMAGE)
       -->
     <section class="section" id="competences">
       <div class="shell">
@@ -478,122 +478,234 @@
           </p>
         </header>
 
-        <div class="skills">
+        <div class="skills-cards-grid">
 
-          <article class="skill-group">
-            <h3>Systèmes</h3>
-            <ul class="chips">
-              <li>Linux (Ubuntu, Debian, Kali, Parrot)</li>
-              <li>Windows Server</li>
-              <li>Active Directory</li>
-              <li>Ligne de commande</li>
-              <li>Scripting Bash</li>
-              <li>Installation &amp; configuration des postes</li>
-            </ul>
+          <!-- 1. Systèmes -->
+          <article class="skill-banner-card theme-blue">
+            <div class="skill-banner-head">
+              <h3>Systèmes</h3>
+              <div class="skill-circle-badge">
+                <img src="images/systeme.png" alt="Icône Systèmes" loading="lazy">
+              </div>
+            </div>
+            <div class="skill-banner-body">
+              <ul class="banner-pills">
+                <li>Linux</li>
+                <li>Windows Server</li>
+                <li>Active Directory</li>
+                <li>Bash</li>
+              </ul>
+              <ul class="banner-bullets">
+                <li>Ubuntu, Debian, Kali, Parrot</li>
+                <li>Ligne de commande</li>
+                <li>Scripting Bash</li>
+                <li>Installation &amp; configuration des postes</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="skill-group">
-            <h3>Réseaux &amp; Sécurité</h3>
-            <ul class="chips">
-              <li>TCP/IP</li>
-              <li>DHCP / DNS</li>
-              <li>VPN</li>
-              <li>VLAN</li>
-              <li>NAT</li>
-              <li>Filtrage par zone</li>
-              <li>FortiGate (CLI / GUI)</li>
-              <li>OPNsense</li>
-              <li>Proxy Squid</li>
-              <li>Cisco Packet Tracer</li>
-              <li>Wireshark</li>
-              <li>Diagnostic réseau</li>
-              <li>Bases de cybersécurité</li>
-            </ul>
+          <!-- 2. Réseaux & Sécurité -->
+          <article class="skill-banner-card theme-red">
+            <div class="skill-banner-head">
+              <h3>Réseaux &amp; Sécurité</h3>
+              <div class="skill-circle-badge">
+                <img src="images/securite-des-donnees.png" alt="Icône Réseaux et Sécurité" loading="lazy">
+              </div>
+            </div>
+            <div class="skill-banner-body">
+              <ul class="banner-pills">
+                <li>TCP/IP</li>
+                <li>VLAN</li>
+                <li>FortiGate</li>
+                <li>VPN</li>
+                <li>OPNsense</li>
+                <li>Wireshark</li>
+              </ul>
+              <ul class="banner-bullets">
+                <li>DHCP / DNS, NAT, Filtrage par zone</li>
+                <li>FortiGate (CLI / GUI) &amp; Proxy Squid</li>
+                <li>Cisco Packet Tracer &amp; Diagnostic réseau</li>
+                <li>Bases de cybersécurité</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="skill-group">
-            <h3>Virtualisation</h3>
-            <ul class="chips">
-              <li>VirtualBox</li>
-              <li>Hyper-V</li>
-              <li>VMware Workstation</li>
-              <li class="soft">vSphere : ESXi, vCenter</li>
-              <li class="soft">vMotion, HA, DRS</li>
-            </ul>
+          <!-- 3. Virtualisation -->
+          <article class="skill-banner-card theme-purple">
+            <div class="skill-banner-head">
+              <h3>Virtualisation</h3>
+              <div class="skill-circle-badge">
+                <img src="images/Devops et Infrastructure.png" alt="Icône Virtualisation" loading="lazy">
+              </div>
+            </div>
+            <div class="skill-banner-body">
+              <ul class="banner-pills">
+                <li>VirtualBox</li>
+                <li>Hyper-V</li>
+                <li>VMware Workstation</li>
+                <li>vSphere ESXi</li>
+              </ul>
+              <ul class="banner-bullets">
+                <li>vCenter</li>
+                <li>vMotion, HA, DRS</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="skill-group">
-            <h3>Infrastructure &amp; DevOps</h3>
-            <ul class="chips">
-              <li>Docker</li>
-              <li>Docker Compose</li>
-              <li>Ansible (Linux &amp; Windows)</li>
-              <li>Jenkins</li>
-              <li>GitHub Actions</li>
-              <li>Git / GitHub</li>
-            </ul>
+          <!-- 4. Infrastructure & DevOps (image agrandie) -->
+          <article class="skill-banner-card theme-orange">
+            <div class="skill-banner-head">
+              <h3>Infrastructure &amp; DevOps</h3>
+              <div class="skill-circle-badge img-large">
+                <img src="images/Devops.png" alt="Icône Infrastructure et DevOps" loading="lazy">
+              </div>
+            </div>
+            <div class="skill-banner-body">
+              <ul class="banner-pills">
+                <li>Docker</li>
+                <li>Docker Compose</li>
+                <li>Ansible</li>
+                <li>Jenkins</li>
+                <li>GitHub Actions</li>
+                <li>Git / GitHub</li>
+              </ul>
+              <ul class="banner-bullets">
+                <li>Conteneurisation &amp; orchestration</li>
+                <li>Automatisation Linux &amp; Windows</li>
+                <li>Intégration et déploiement continu (CI/CD)</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="skill-group">
-            <h3>Supervision &amp; Serveurs</h3>
-            <ul class="chips">
-              <li>Prometheus</li>
-              <li>Grafana</li>
-              <li>Node Exporter</li>
-              <li>Nginx (web, reverse proxy)</li>
-            </ul>
+          <!-- 5. Supervision & Serveurs (image agrandie) -->
+          <article class="skill-banner-card theme-cyan">
+            <div class="skill-banner-head">
+              <h3>Supervision &amp; Serveurs</h3>
+              <div class="skill-circle-badge img-large">
+                <img src="images/supervision.png" alt="Icône Supervision et Serveurs" loading="lazy">
+              </div>
+            </div>
+            <div class="skill-banner-body">
+              <ul class="banner-pills">
+                <li>Prometheus</li>
+                <li>Grafana</li>
+                <li>Node Exporter</li>
+                <li>Nginx</li>
+              </ul>
+              <ul class="banner-bullets">
+                <li>Serveur web &amp; reverse proxy Nginx</li>
+                <li>Collecte de métriques &amp; tableaux de bord</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="skill-group">
-            <h3>Bases de données</h3>
-            <ul class="chips">
-              <li>PostgreSQL</li>
-              <li>MySQL</li>
-            </ul>
+          <!-- 6. Bases de données -->
+          <article class="skill-banner-card theme-emerald">
+            <div class="skill-banner-head">
+              <h3>Bases de données</h3>
+              <div class="skill-circle-badge">
+                <img src="images/Bases de données.png" alt="Icône Bases de données" loading="lazy">
+              </div>
+            </div>
+            <div class="skill-banner-body">
+              <ul class="banner-pills">
+                <li>PostgreSQL</li>
+                <li>MySQL</li>
+              </ul>
+              <ul class="banner-bullets">
+                <li>Administration, sauvegarde &amp; migrations</li>
+                <li>Intégration en environnements conteneurisés</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="skill-group">
-            <h3>Développement web</h3>
-            <ul class="chips">
-              <li>HTML / CSS / JavaScript</li>
-              <li>React</li>
-              <li>PHP / Symfony</li>
-              <li>Python / Flask</li>
-              <li>FastAPI</li>
-              <li>Node.js / Express</li>
-              <li>Flutter</li>
-              <li class="soft">Java</li>
-              <li class="soft">Kotlin</li>
-              <li class="soft">Dart</li>
-            </ul>
+          <!-- 7. Développement web (image agrandie) -->
+          <article class="skill-banner-card theme-indigo">
+            <div class="skill-banner-head">
+              <h3>Développement web</h3>
+              <div class="skill-circle-badge img-large">
+                <img src="images/devellopement web.png" alt="Icône Développement web" loading="lazy">
+              </div>
+            </div>
+            <div class="skill-banner-body">
+              <ul class="banner-pills">
+                <li>HTML / CSS / JS</li>
+                <li>React</li>
+                <li>PHP / Symfony</li>
+                <li>Python / Flask</li>
+                <li>FastAPI</li>
+                <li>Node.js / Express</li>
+                <li>Flutter</li>
+              </ul>
+              <ul class="banner-bullets">
+                <li>Notions en Java, Kotlin &amp; Dart</li>
+                <li>Conception d'API REST &amp; applications web</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="skill-group">
-            <h3>Conception</h3>
-            <ul class="chips">
-              <li>Figma</li>
-              <li>Lucidchart</li>
-              <li>Canva</li>
-            </ul>
+          <!-- 8. Conception (image agrandie) -->
+          <article class="skill-banner-card theme-pink">
+            <div class="skill-banner-head">
+              <h3>Conception</h3>
+              <div class="skill-circle-badge img-large">
+                <img src="images/conception.png" alt="Icône Conception" loading="lazy">
+              </div>
+            </div>
+            <div class="skill-banner-body">
+              <ul class="banner-pills">
+                <li>Figma</li>
+                <li>Lucidchart</li>
+                <li>Canva</li>
+              </ul>
+              <ul class="banner-bullets">
+                <li>Maquettage d'interfaces (UI)</li>
+                <li>Schémas d'architectures réseau &amp; système</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="skill-group skill-wide">
-            <h3>Qualités</h3>
-            <ul class="chips">
-              <li>Sérieux dans le travail</li>
-              <li>À l'aise pour apprendre de nouveaux outils</li>
-              <li>Bonne capacité d'adaptation</li>
-              <li>Méthodique dans la recherche de problèmes</li>
-              <li>Seul ou en équipe</li>
-            </ul>
+          <!-- 9. Qualités (image agrandie) -->
+          <article class="skill-banner-card theme-amber">
+            <div class="skill-banner-head">
+              <h3>Qualités</h3>
+              <div class="skill-circle-badge img-large">
+                <img src="images/qualite.png" alt="Icône Qualités" loading="lazy">
+              </div>
+            </div>
+            <div class="skill-banner-body">
+              <ul class="banner-pills">
+                <li>Rigueur</li>
+                <li>Adaptation</li>
+                <li>Esprit d'équipe</li>
+              </ul>
+              <ul class="banner-bullets">
+                <li>Sérieux dans le travail</li>
+                <li>À l'aise pour apprendre de nouveaux outils</li>
+                <li>Méthodique dans la recherche de problèmes</li>
+                <li>Autonome ou collaboratif</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="skill-group skill-wide">
-            <h3>Langues</h3>
-            <ul class="chips">
-              <li>Français : courant</li>
-              <li>Anglais : technique</li>
-            </ul>
+          <!-- 10. Langues (image agrandie) -->
+          <article class="skill-banner-card theme-slate">
+            <div class="skill-banner-head">
+              <h3>Langues</h3>
+              <div class="skill-circle-badge img-large">
+                <img src="images/langue.png" alt="Icône Langues" loading="lazy">
+              </div>
+            </div>
+            <div class="skill-banner-body">
+              <ul class="banner-pills">
+                <li>Français</li>
+                <li>Anglais</li>
+              </ul>
+              <ul class="banner-bullets">
+                <li>Français : courant</li>
+                <li>Anglais : technique (documentation, CLI, veille)</li>
+              </ul>
+            </div>
           </article>
 
         </div>

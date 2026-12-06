@@ -24,6 +24,7 @@
 
   var footer = document.querySelector('.site-footer');
   var activeSection = null;
+  var revealSectionFn = null;
 
   /* Année automatique */
   var year = document.getElementById('year');
@@ -118,6 +119,12 @@
     updateNavigation(id);
     updateProgress();
 
+    if (typeof revealSectionFn === 'function') {
+      requestAnimationFrame(function () {
+        revealSectionFn(activeSection);
+      });
+    }
+
     if (header) {
       header.classList.toggle(
         'is-scrolled',
@@ -200,7 +207,12 @@
   sections.forEach(function (section) {
     section.addEventListener(
       'scroll',
-      updateProgress,
+      function () {
+        updateProgress();
+        if (section.classList.contains('is-active') && typeof revealSectionFn === 'function') {
+          revealSectionFn(section);
+        }
+      },
       { passive: true }
     );
   });
@@ -219,29 +231,14 @@
     );
   });
 
-  /* Animations d'apparition */
+  /* Animations d'apparition alternée (1er gauche, 2ème droite, etc.) */
   function initReveals() {
-
-    if (
-      reduceMotion ||
-      !('IntersectionObserver' in window)
-    ) {
-      return;
-    }
-
     var groups = [
-      { selector: '.section-head', step: 0 },
-      { selector: '.projects > .project', step: 90 },
-      { selector: '.about-media', step: 0 },
-      { selector: '.about-body .section-head', step: 0 },
-      { selector: '.about-text > p', step: 70 },
-      { selector: '.timeline > li', step: 70 },
-      { selector: '.skills > .skill-group', step: 50 },
-      { selector: '.contact-title', step: 0 },
-      { selector: '.contact-lead', step: 80 },
-      { selector: '.contact-actions', step: 140 },
-      { selector: '.contact-orbit', step: 0 },
-      { selector: '.contact-grid', step: 200 }
+      { selector: '.projects > .project', step: 140 },
+      { selector: '.about-text > p', step: 120 },
+      { selector: '.timeline > li', step: 140 },
+      { selector: '.skills-cards-grid > .skill-banner-card', step: 140 },
+      { selector: '.contact-grid > div', step: 140 }
     ];
 
     var targets = [];
@@ -249,17 +246,30 @@
     groups.forEach(function (group) {
       document.querySelectorAll(group.selector).forEach(
         function (element, index) {
-          element.classList.add('reveal');
+          element.classList.remove('reveal-left', 'reveal-right', 'is-visible');
+          element.classList.add(
+            'reveal',
+            index % 2 === 0 ? 'reveal-left' : 'reveal-right'
+          );
 
           element.style.setProperty(
             '--delay',
-            (index * group.step) + 'ms'
+            Math.min(index * group.step, 420) + 'ms'
           );
 
           targets.push(element);
         }
       );
     });
+
+    if (!targets.length) return;
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      targets.forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+      return;
+    }
 
     var observer = new IntersectionObserver(
       function (entries) {
@@ -271,7 +281,8 @@
         });
       },
       {
-        threshold: 0.08,
+        root: null,
+        threshold: 0.1,
         rootMargin: '0px 0px -4% 0px'
       }
     );
@@ -279,6 +290,18 @@
     targets.forEach(function (target) {
       observer.observe(target);
     });
+
+    revealSectionFn = function (sectionEl) {
+      if (!sectionEl) return;
+      var secRect = sectionEl.getBoundingClientRect();
+      sectionEl.querySelectorAll('.reveal:not(.is-visible)').forEach(function (el) {
+        var elRect = el.getBoundingClientRect();
+        if (elRect.top < secRect.bottom - 16 && elRect.bottom > secRect.top + 16) {
+          el.classList.add('is-visible');
+          observer.unobserve(el);
+        }
+      });
+    };
   }
 
   /* Effet lumineux des projets */
