@@ -54,20 +54,31 @@
       <nav class="nav" id="main-nav" aria-label="Navigation principale">
         <ul class="nav-list">
           <li><a href="#projets"><span class="nav-num">01</span>Projets</a></li>
-          <li><a href="#apropos"><span class="nav-num">02</span>À propos</a></li>
-          <li><a href="#competences"><span class="nav-num">03</span>Compétences</a></li>
-          <li><a href="#contact"><span class="nav-num">04</span>Contact</a></li>
+          <li><a href="#architecture"><span class="nav-num">02</span>Architecture</a></li>
+          <li><a href="#apropos"><span class="nav-num">03</span>À propos</a></li>
+          <li><a href="#competences"><span class="nav-num">04</span>Compétences</a></li>
+          <li><a href="#contact"><span class="nav-num">05</span>Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-outline btn-small" href="cv/CV_Ramangalahy_Heriniaina_.pdf" download>
-          CV
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 4v11m-4-4l4 4 4-4M5 20h14" />
-          </svg>
-        </a>
+        <div class="cv-menu" id="cv-menu">
+          <button class="btn btn-outline btn-small cv-toggle" id="cv-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="cv-list">
+            CV
+            <svg class="cv-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+          <ul class="cv-list" id="cv-list" hidden>
+            <li><a href="cv/CV_Admin.pdf" download>
+              <span>CV Admin Systèmes &amp; Réseaux</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-4-4l4 4 4-4M5 20h14" /></svg>
+            </a></li>
+            <li><a href="cv/CV_DevOps.pdf" download>
+              <span>CV DevOps &amp; Cloud</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-4-4l4 4 4-4M5 20h14" /></svg>
+            </a></li>
+          </ul>
+        </div>
         <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"
           type="button">
           <span></span><span></span>
@@ -103,12 +114,12 @@
           </h1>
 
           <p class="hero-role">
-            Administrateur Systèmes &amp; Réseaux
-            <span class="role-sub">Infrastructure Cloud · DevOps</span>
+            Systèmes, Réseaux &amp; DevOps
+            <span class="role-sub">Administration · Automatisation · Cloud</span>
           </p>
 
           <p class="hero-text">
-            <strong>Conception, automatisation et sécurisation d'infrastructures informatiques.</strong> Spécialisé dans l'administration Linux, la conteneurisation Docker, l'automatisation Ansible et la supervision de serveurs en production.
+            <strong>Conception, automatisation et sécurisation d'infrastructures informatiques.</strong> Spécialisé dans l'administration Linux, la conteneurisation Docker, l'automatisation Ansible et la supervision de serveurs.
           </p>
 
           <div class="hero-cta">
@@ -119,7 +130,8 @@
                 <path d="M5 12h14m-6-6l6 6-6 6" />
               </svg>
             </a>
-            <a class="btn btn-ghost" href="cv/CV_Ramangalahy_Heriniaina_.pdf" download>Télécharger le CV</a>
+            <a class="btn btn-ghost" href="cv/CV_Admin.pdf" download>CV Admin Sys &amp; Réseaux</a>
+            <a class="btn btn-ghost" href="cv/CV_DevOps.pdf" download>CV DevOps</a>
           </div>
 
           <dl class="hero-meta">
@@ -179,7 +191,7 @@
           <p class="kicker"><span>01</span> Études de cas</p>
           <h2 class="section-title">Projets <em>réalisés</em></h2>
           <p class="section-lead">
-            Sept réalisations techniques présentées selon la méthodologie : Contexte, Défi, Solution et Résultats.
+            Dix réalisations techniques présentées selon la méthodologie : Contexte, Défi, Solution et Résultats.
           </p>
         </header>
 
@@ -222,10 +234,8 @@
                 <path d="M8 16L16 8M9 8h7v7" />
               </svg>
             </a>
-          </article>
-
-          <!-- Projet 2 : 3-tiers -->
-          <article class="project" data-spotlight>
+          <a class="link-arrow" href="#architecture">Voir le schéma</a></article>
+<article class="project" data-spotlight>
             <div class="project-top">
               <span class="project-index">02</span>
               <span class="project-domain">Infrastructure · Supervision</span>
@@ -262,64 +272,15 @@
                 <path d="M8 16L16 8M9 8h7v7" />
               </svg>
             </a>
-          </article>
-
-          <!-- Projet 3 : FortiGate -->
-          <article class="project" data-spotlight>
+          <a class="link-arrow" href="#architecture">Voir le schéma</a></article>
+<article class="project" data-spotlight><div class="project-top"><span class="project-index">03</span><span class="project-domain">Réseau · Sécurité</span></div><h3 class="project-title">Pare-feu FortiGate : LAN, DMZ &amp; RADIUS</h3><p class="project-desc"><strong>Contexte :</strong> FortiGate VM sous Hyper-V avec trois interfaces : port 1 WAN, port 2 LAN, port 3 DMZ (switch virtuel interne).</p><ul class="project-list"><li><strong>Défi :</strong> Segmenter le réseau en gardant l&#x27;accès Internet, et centraliser l&#x27;authentification des administrateurs.</li><li><strong>Solution :</strong> Interfaces et adresses IP configurées en CLI et en web ; politiques de pare-feu en CLI entre LAN, DMZ et WAN avec NAT ; RADIUS avec NPS sous Windows Server, puis FreeRADIUS sous Debian (clients.conf, utilisateurs) ; serveur déclaré dans le FortiGate, groupe distant et compte administrateur authentifié par RADIUS.</li><li><strong>Résultat :</strong> Accès Internet conservé, ping bloqué entre deux machines et connexion administrateur par RADIUS testée avec succès.</li></ul><ul class="tags"><li>FortiGate</li><li>Hyper-V</li><li>NAT</li><li>RADIUS</li><li>NPS</li><li>FreeRADIUS</li><li>Debian</li></ul><a class="link-arrow" href="#architecture">Voir le schéma <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="project" data-spotlight><div class="project-top"><span class="project-index">04</span><span class="project-domain">Réseau · Sécurité</span></div><h3 class="project-title">Pare-feu OPNsense : contrôle des flux</h3><p class="project-desc"><strong>Contexte :</strong> Pare-feu OPNsense virtualisé reliant trois réseaux : WAN, LAN clients (VM Kali Linux) et LAN-PME (VM Windows Server 2022).</p><ul class="project-list"><li><strong>Défi :</strong> Contrôler ce que chaque machine peut faire (débit, adresse, port) et protéger l&#x27;interface d&#x27;administration.</li><li><strong>Solution :</strong> Services DHCP et DNS ; ping (ICMP) autorisé de Kali vers Windows Server avec réglage du pare-feu Windows ; limitation de la bande passante par machine, vérifiée avec nPerf ; règles par adresse IP ; blocage du port 80 pour Windows Server ; accès de Kali à l&#x27;administration d&#x27;OPNsense bloqué.</li><li><strong>Résultat :</strong> Chaque règle validée par un test : nPerf, neverssl.com et ping.</li></ul><ul class="tags"><li>OPNsense</li><li>DHCP</li><li>DNS</li><li>Windows Server</li><li>Kali Linux</li><li>nPerf</li></ul><a class="link-arrow" href="#architecture">Voir le schéma <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article class="project" data-spotlight><div class="project-top"><span class="project-index">05</span><span class="project-domain">Système · Réseau</span></div><h3 class="project-title">Pare-feu iptables &amp; services réseau Linux</h3><p class="project-desc"><strong>Contexte :</strong> Passerelle Debian filtrant le trafic entre deux réseaux, et services réseau administrés sous Linux.</p><ul class="project-list"><li><strong>Défi :</strong> Écrire une politique de filtrage reproductible et mettre en place les services de base d&#x27;un réseau.</li><li><strong>Solution :</strong> Script Shell iptables (chaînes FORWARD et OUTPUT, NAT, règles ACCEPT et DROP) ; flux DNS (53) et Active Directory (88, 389) autorisés vers Windows Server ; ICMP autorisé et tentatives SYN limitées ; DNS BIND9 (zone db.local) et DHCP (dhcpd.conf) ; proxy Squid (ACL, http_access, blocage de Kali par IP) ; transferts FTP, SSH, SCP et SFTP.</li><li><strong>Résultat :</strong> Filtrage rejouable depuis un script, services vérifiés avec curl et le journal access.log.</li></ul><ul class="tags"><li>iptables</li><li>Debian</li><li>Bash</li><li>BIND9</li><li>DHCP</li><li>Squid</li><li>SSH</li></ul></article>
+<article class="project" data-spotlight><div class="project-top"><span class="project-index">06</span><span class="project-domain">Système · Windows</span></div><h3 class="project-title">Active Directory &amp; services Windows Server</h3><p class="project-desc"><strong>Contexte :</strong> Administration de Windows Server 2022 et 2019 dans un environnement virtualisé.</p><ul class="project-list"><li><strong>Défi :</strong> Centraliser les comptes, les droits et la configuration des postes.</li><li><strong>Solution :</strong> Active Directory : unités d&#x27;organisation, 2 groupes, 3 utilisateurs et création de GPO ; installation et configuration des serveurs DHCP et DNS ; configuration du NAT.</li><li><strong>Résultat :</strong> Configurations validées par des tests sur machines virtuelles.</li></ul><ul class="tags"><li>Windows Server 2022</li><li>Windows Server 2019</li><li>Active Directory</li><li>GPO</li><li>DHCP</li><li>DNS</li></ul></article>
+<article class="project" data-spotlight><div class="project-top"><span class="project-index">07</span><span class="project-domain">Système · Automatisation</span></div><h3 class="project-title">Administration Windows à distance avec Ansible</h3><p class="project-desc"><strong>Contexte :</strong> Gestion centralisée de machines Windows Server d&#x27;un laboratoire.</p><ul class="project-list"><li><strong>Défi :</strong> Supprimer la maintenance manuelle répétée machine par machine.</li><li><strong>Solution :</strong> Playbooks Ansible via WinRM pour l&#x27;installation de logiciels, l&#x27;exécution de commandes et la gestion de fichiers.</li><li><strong>Résultat :</strong> Mêmes tâches d&#x27;administration lancées sur toutes les machines depuis un seul poste.</li></ul><ul class="tags"><li>Ansible</li><li>Windows Server</li><li>WinRM</li></ul></article>
+<article class="project" data-spotlight>
             <div class="project-top">
-              <span class="project-index">03</span>
-              <span class="project-domain">Réseau · Sécurité</span>
-            </div>
-
-            <h3 class="project-title">Infrastructure Réseau &amp; Sécurité FortiGate</h3>
-
-            <p class="project-desc">
-              <strong>Contexte :</strong> Isolation et sécurisation des flux au sein d'une infrastructure réseau multi-services.
-            </p>
-
-            <ul class="project-list">
-              <li><strong>Défi :</strong> Bloquer les accès non autorisés tout en maintenant la fluidité inter-VLAN.</li>
-              <li><strong>Solution :</strong> Segmentation du réseau en 3 zones (VLANs), filtrage strict par pare-feu FortiGate et configuration des règles NAT.</li>
-              <li><strong>Résultat :</strong> Isolation des zones sensibles, validée par des tests sur environnement virtualisé.</li>
-            </ul>
-
-            <ul class="tags">
-              <li>FortiGate</li>
-              <li>VLAN</li>
-              <li>NAT</li>
-            </ul>
-          </article>
-
-          <!-- Projet 4 : Windows et Ansible -->
-          <article class="project" data-spotlight>
-            <div class="project-top">
-              <span class="project-index">04</span>
-              <span class="project-domain">Système · Automatisation</span>
-            </div>
-
-            <h3 class="project-title">Administration Windows Distante via Ansible</h3>
-
-            <p class="project-desc">
-              <strong>Contexte :</strong> Gestion centralisée à distance d'un parc de machines sous Windows Server.
-            </p>
-
-            <ul class="project-list">
-              <li><strong>Défi :</strong> Supprimer la maintenance manuelle répétitive sur chaque poste.</li>
-              <li><strong>Solution :</strong> Développement de scripts Ansible WinRM pour l'installation logicielle, l'exécution de commandes et la gestion de fichiers.</li>
-              <li><strong>Résultat :</strong> Exécution simultanée des tâches d'administration sur tout le parc en quelques secondes.</li>
-            </ul>
-
-            <ul class="tags">
-              <li>Ansible</li>
-              <li>Windows Server</li>
-              <li>WinRM</li>
-            </ul>
-          </article>
-
-          <!-- Projet 5 : EduFlow -->
-          <article class="project" data-spotlight>
-            <div class="project-top">
-              <span class="project-index">05</span>
+              <span class="project-index">08</span>
               <span class="project-domain">Développement · Architecture</span>
             </div>
 
@@ -355,11 +316,9 @@
               </svg>
             </a>
           </article>
-
-          <!-- Projet 6 : Application météo -->
-          <article class="project" data-spotlight>
+<article class="project" data-spotlight>
             <div class="project-top">
-              <span class="project-index">06</span>
+              <span class="project-index">09</span>
               <span class="project-domain">Développement · CI/CD</span>
             </div>
 
@@ -394,34 +353,7 @@
               </svg>
             </a>
           </article>
-
-          <!-- Projet 7 : Administration systèmes et réseaux -->
-          <article class="project" data-spotlight>
-            <div class="project-top">
-              <span class="project-index">07</span>
-              <span class="project-domain">Système · Réseau</span>
-            </div>
-
-            <h3 class="project-title">Administration Systèmes &amp; Réseaux</h3>
-
-            <p class="project-desc">
-              <strong>Contexte :</strong> Mise en place et administration de machines Windows et Linux dans des environnements virtualisés.
-            </p>
-
-            <ul class="project-list">
-              <li><strong>Défi :</strong> Gérer un parc hétérogène Windows / Linux : configuration réseau, comptes utilisateurs et droits d'accès.</li>
-              <li><strong>Solution :</strong> Configuration réseau, gestion des utilisateurs et des permissions, utilisation d'Active Directory et recours à FortiGate pour les travaux liés au réseau et à la sécurité.</li>
-              <li><strong>Résultat :</strong> Configurations validées par des tests sur environnements virtualisés.</li>
-            </ul>
-
-            <ul class="tags">
-              <li>Windows Server</li>
-              <li>Linux</li>
-              <li>Active Directory</li>
-              <li>FortiGate</li>
-              <li>Virtualisation</li>
-            </ul>
-          </article>
+<article class="project" data-spotlight><div class="project-top"><span class="project-index">10</span><span class="project-domain">Sécurité · Laboratoire</span></div><h3 class="project-title">Sécurité offensive en laboratoire</h3><p class="project-desc"><strong>Contexte :</strong> Travaux pratiques de cours sur machines virtuelles isolées.</p><ul class="project-list"><li><strong>Défi :</strong> Comprendre les techniques d&#x27;attaque pour mieux défendre un système.</li><li><strong>Solution :</strong> Phishing avec SEToolkit (clonage de site) entre une VM Parrot et une VM Windows 7, puis analyse des rapports ; Meterpreter sur une VM Windows (hashes, capture d&#x27;écran, enregistrement de frappes, migration de processus, reverse HTTPS) ; scans Nmap.</li><li><strong>Résultat :</strong> Vision complète d&#x27;une attaque, base pour durcir les règles de filtrage.</li></ul><ul class="tags"><li>SEToolkit</li><li>Metasploit</li><li>Nmap</li><li>Parrot</li></ul></article>
 
         </div>
 
@@ -429,6 +361,21 @@
     </section>
 
 
+    <section class="section" id="architecture">
+<div class="shell">
+<header class="section-head">
+<p class="kicker"><span>02</span> Schémas</p>
+<h2 class="section-title">Architectures <em>réseau &amp; systèmes</em></h2>
+<p class="section-lead">Les infrastructures que j'ai montées en laboratoire : zones réseau, flux et rôle de chaque machine.</p>
+</header>
+<div class="arch-grid">
+<article class="arch-card"><h3 class="arch-title">Pare-feu FortiGate : LAN, DMZ &amp; RADIUS</h3><p class="arch-desc">FortiGate VM sous Hyper-V avec trois zones, politiques CLI et authentification des administrateurs par RADIUS.</p><div class="arch-scroll"><svg class="arch-svg" viewBox="0 0 960 420" role="img" aria-labelledby="t1" xmlns="http://www.w3.org/2000/svg"><title id="t1">Architecture FortiGate : WAN, LAN avec serveurs RADIUS, et DMZ</title><defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><rect class="n" x="20" y="165" width="130" height="70" rx="8"/><text class="t" x="85.0" y="191" text-anchor="middle">Internet</text><text class="s" x="85.0" y="209" text-anchor="middle">WAN</text><rect class="n n-fw" x="230" y="140" width="190" height="120" rx="8"/><text class="t" x="325.0" y="173" text-anchor="middle">FortiGate VM</text><text class="s" x="325.0" y="191" text-anchor="middle">port 1 · WAN</text><text class="s" x="325.0" y="208" text-anchor="middle">port 2 · LAN</text><text class="s" x="325.0" y="225" text-anchor="middle">port 3 · DMZ</text><rect class="zone" x="560" y="30" width="380" height="230" rx="10"/><text class="zt" x="574" y="50">ZONE LAN</text><rect class="n" x="580" y="60" width="340" height="70" rx="8"/><text class="t" x="750.0" y="86" text-anchor="middle">Windows Server 2022</text><text class="s" x="750.0" y="104" text-anchor="middle">NPS · serveur RADIUS</text><rect class="n" x="580" y="160" width="340" height="70" rx="8"/><text class="t" x="750.0" y="186" text-anchor="middle">Debian</text><text class="s" x="750.0" y="204" text-anchor="middle">FreeRADIUS</text><rect class="zone" x="560" y="290" width="380" height="110" rx="10"/><text class="zt" x="574" y="310">ZONE DMZ</text><rect class="n" x="580" y="320" width="340" height="60" rx="8"/><text class="t" x="750.0" y="341" text-anchor="middle">Machine en DMZ</text><text class="s" x="750.0" y="359" text-anchor="middle">accès filtré par les politiques</text><path class="ln" d="M150 200L230 200" marker-end="url(#ah1)"/><text class="s" x="190" y="190" text-anchor="middle">WAN</text><path class="ln" d="M420 175L560 140" marker-end="url(#ah1)"/><text class="s" x="490" y="148" text-anchor="middle">LAN</text><path class="ln" d="M420 225L560 345" marker-end="url(#ah1)"/><text class="s" x="480" y="298" text-anchor="middle">DMZ</text><text class="s" x="325" y="295" text-anchor="middle">Politiques CLI LAN · DMZ · WAN + NAT</text><text class="s" x="325" y="313" text-anchor="middle">Compte admin authentifié par RADIUS</text></svg></div><p class=arch-note>Schéma simplifié du laboratoire.</p></article>
+<article class="arch-card"><h3 class="arch-title">Pare-feu OPNsense : deux LAN isolés</h3><p class="arch-desc">Contrôle du débit, des adresses IP et des ports entre un réseau clients et un réseau PME.</p><div class="arch-scroll"><svg class="arch-svg" viewBox="0 0 960 380" role="img" aria-labelledby="t2" xmlns="http://www.w3.org/2000/svg"><title id="t2">Architecture OPNsense : WAN, LAN clients et LAN-PME</title><defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><rect class="n" x="20" y="150" width="130" height="70" rx="8"/><text class="t" x="85.0" y="176" text-anchor="middle">Internet</text><text class="s" x="85.0" y="194" text-anchor="middle">WAN</text><rect class="n n-fw" x="230" y="115" width="190" height="140" rx="8"/><text class="t" x="325.0" y="158" text-anchor="middle">OPNsense</text><text class="s" x="325.0" y="176" text-anchor="middle">DHCP · DNS</text><text class="s" x="325.0" y="193" text-anchor="middle">règles par IP</text><text class="s" x="325.0" y="210" text-anchor="middle">limitation de débit</text><rect class="zone" x="560" y="30" width="380" height="130" rx="10"/><text class="zt" x="574" y="50">LAN CLIENTS</text><rect class="n" x="580" y="65" width="340" height="75" rx="8"/><text class="t" x="750.0" y="94" text-anchor="middle">Kali Linux</text><text class="s" x="750.0" y="112" text-anchor="middle">accès à l&#x27;admin OPNsense bloqué</text><rect class="zone" x="560" y="200" width="380" height="150" rx="10"/><text class="zt" x="574" y="220">LAN-PME</text><rect class="n" x="580" y="235" width="340" height="95" rx="8"/><text class="t" x="750.0" y="264" text-anchor="middle">Windows Server 2022</text><text class="s" x="750.0" y="282" text-anchor="middle">ICMP autorisé depuis Kali</text><text class="s" x="750.0" y="300" text-anchor="middle">port 80 (HTTP) bloqué</text><path class="ln" d="M150 185L230 185" marker-end="url(#ah2)"/><text class="s" x="190" y="175" text-anchor="middle">WAN</text><path class="ln" d="M420 160L560 105" marker-end="url(#ah2)"/><path class="ln" d="M420 215L560 280" marker-end="url(#ah2)"/></svg></div></article>
+<article class="arch-card"><h3 class="arch-title">Infrastructure 3 tiers : Linux, Docker &amp; Ansible</h3><p class="arch-desc">Reverse proxy, application et base de données sur trois VM Ubuntu, administrées par Ansible et supervisées.</p><div class="arch-scroll"><svg class="arch-svg" viewBox="0 0 960 420" role="img" aria-labelledby="t3" xmlns="http://www.w3.org/2000/svg"><title id="t3">Architecture 3 tiers : Nginx, Flask, PostgreSQL, supervision et Ansible</title><defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><rect class="n" x="20" y="110" width="110" height="70" rx="8"/><text class="t" x="75.0" y="136" text-anchor="middle">Client</text><text class="s" x="75.0" y="154" text-anchor="middle">navigateur</text><rect class="zone" x="170" y="50" width="760" height="200" rx="10"/><text class="zt" x="184" y="70">RÉSEAU PRIVÉ · IP FIXES (NETPLAN) · SSH PAR CLÉS</text><rect class="n" x="190" y="95" width="200" height="100" rx="8"/><text class="t" x="290.0" y="136" text-anchor="middle">VM 1 · Reverse proxy</text><text class="s" x="290.0" y="154" text-anchor="middle">Nginx</text><rect class="n" x="450" y="95" width="200" height="100" rx="8"/><text class="t" x="550.0" y="136" text-anchor="middle">VM 2 · Application</text><text class="s" x="550.0" y="154" text-anchor="middle">Flask (Docker Compose)</text><rect class="n" x="710" y="95" width="200" height="100" rx="8"/><text class="t" x="810.0" y="136" text-anchor="middle">VM 3 · Base de données</text><text class="s" x="810.0" y="154" text-anchor="middle">PostgreSQL</text><path class="ln" d="M130 145L190 145" marker-end="url(#ah3)"/><path class="ln" d="M390 145L450 145" marker-end="url(#ah3)"/><path class="ln" d="M650 145L710 145" marker-end="url(#ah3)"/><rect class="n n-fw" x="190" y="310" width="720" height="80" rx="8"/><text class="t" x="550.0" y="341" text-anchor="middle">Poste d&#x27;administration et supervision</text><text class="s" x="550.0" y="359" text-anchor="middle">Ansible (inventaire, playbooks) · Prometheus · Grafana</text><path class="ln ln-d" d="M290 310L290 195" marker-end="url(#ah3)"/><path class="ln ln-d" d="M550 310L550 195" marker-end="url(#ah3)"/><path class="ln ln-d" d="M810 310L810 195" marker-end="url(#ah3)"/><text class="s" x="560" y="285" text-anchor="middle">SSH · Ansible · métriques Node Exporter</text></svg></div></article>
+<article class="arch-card"><h3 class="arch-title">Chaîne CI/CD du CRM : Jenkins &amp; Docker</h3><p class="arch-desc">Du code sur GitHub au déploiement automatique des conteneurs, pendant le stage chez Eray Digital.</p><div class="arch-scroll"><svg class="arch-svg" viewBox="0 0 960 280" role="img" aria-labelledby="t4" xmlns="http://www.w3.org/2000/svg"><title id="t4">Pipeline CI/CD Jenkins du CRM : GitHub, Jenkins, Docker Hub, déploiement Docker Compose</title><defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><rect class="n" x="20" y="90" width="150" height="90" rx="8"/><text class="t" x="95.0" y="126" text-anchor="middle">Git / GitHub</text><text class="s" x="95.0" y="144" text-anchor="middle">code versionné</text><rect class="n n-fw" x="215" y="90" width="170" height="90" rx="8"/><text class="t" x="300.0" y="117" text-anchor="middle">Jenkins</text><text class="s" x="300.0" y="135" text-anchor="middle">pipeline en 10 étapes</text><text class="s" x="300.0" y="152" text-anchor="middle">credentials protégés</text><rect class="n" x="430" y="90" width="150" height="90" rx="8"/><text class="t" x="505.0" y="126" text-anchor="middle">Docker Hub</text><text class="s" x="505.0" y="144" text-anchor="middle">2 images publiées</text><rect class="zone" x="625" y="40" width="315" height="200" rx="10"/><text class="zt" x="639" y="60">UBUNTU (WSL) · DOCKER COMPOSE</text><rect class="n" x="645" y="70" width="275" height="48" rx="8"/><text class="t" x="782.5" y="102" text-anchor="middle">Frontend React</text><rect class="n" x="645" y="126" width="275" height="48" rx="8"/><text class="t" x="782.5" y="158" text-anchor="middle">Backend Symfony</text><rect class="n" x="645" y="182" width="275" height="48" rx="8"/><text class="t" x="782.5" y="214" text-anchor="middle">MySQL + migrations</text><path class="ln" d="M170 135L215 135" marker-end="url(#ah4)"/><path class="ln" d="M385 135L430 135" marker-end="url(#ah4)"/><path class="ln" d="M580 135L625 135" marker-end="url(#ah4)"/></svg></div></article>
+</div>
+</div>
+</section>
     <!-- ========
          À PROPOS
        -->
@@ -446,7 +393,7 @@
         <div class="about-body">
 
           <header class="section-head">
-            <p class="kicker"><span>02</span> Parcours</p>
+            <p class="kicker"><span>03</span> Parcours</p>
             <h2 class="section-title">À <em>propos</em></h2>
           </header>
 
@@ -455,7 +402,7 @@
               <strong>Diplômé en Infrastructure Cloud &amp; DevOps (GE-IT), je conçois des architectures réseau et système fiables, sécurisées et automatisées.</strong>
             </p>
             <p>
-              Passionné par les réseaux, Linux et la virtualisation, je suis à l'aise en ligne de commande. Mon approche repose sur un diagnostic méthodique et l'automatisation systématique des processus. Qu'il s'agisse de résoudre un dysfonctionnement sur un serveur Linux, d'isoler un réseau sous FortiGate ou de déployer des conteneurs via Jenkins, je m'assure de livrer des environnements documentés et prêts pour la production.
+              Passionné par les réseaux, Linux et la virtualisation, je suis à l'aise en ligne de commande. Mon approche repose sur un diagnostic méthodique et l'automatisation systématique des processus. Qu'il s'agisse de résoudre un dysfonctionnement sur un serveur Linux, d'isoler un réseau sous FortiGate ou de déployer des conteneurs via Jenkins, je m'assure de livrer des environnements documentés et reproductibles.
             </p>
             <p>
               Disponible immédiatement, je recherche un poste d'administrateur systèmes &amp; réseaux ou un rôle orienté DevOps.
@@ -506,7 +453,7 @@
       <div class="shell">
 
         <header class="section-head">
-          <p class="kicker"><span>03</span> Outils &amp; technologies</p>
+          <p class="kicker"><span>04</span> Outils &amp; technologies</p>
           <h2 class="section-title">Compétences <em>techniques</em></h2>
           <p class="section-lead">
             Systèmes, réseaux, virtualisation, DevOps et développement : les outils que j'utilise et les qualités que j'apporte.
@@ -555,6 +502,10 @@
                 <li>VPN</li>
                 <li>OPNsense</li>
                 <li>Wireshark</li>
+                <li>RADIUS</li>
+                <li>iptables</li>
+                <li>Squid</li>
+                <li>BIND9</li>
               </ul>
               <ul class="banner-bullets">
                 <li>DHCP / DNS, NAT, Filtrage par zone</li>
@@ -579,7 +530,7 @@
                 <li>VirtualBox</li>
                 <li>Hyper-V</li>
                 <li>VMware Workstation</li>
-                <li>vSphere ESXi</li>
+                <li>Notions vSphere</li>
               </ul>
               <ul class="banner-bullets">
                 <li>Notions VMware vSphere : ESXi, vCenter Server</li>
@@ -649,7 +600,7 @@
                 <li>MySQL</li>
               </ul>
               <ul class="banner-bullets">
-                <li>Administration, sauvegarde &amp; migrations</li>
+                <li>Administration &amp; migrations</li>
                 <li>Intégration en environnements conteneurisés</li>
               </ul>
             </div>
@@ -779,7 +730,7 @@
                   <path d="M5 12h14m-6-6l6 6-6 6" />
                 </svg>
               </a>
-              <a class="btn btn-ghost" href="cv/CV_Ramangalahy_Heriniaina_.pdf" download>
+              <a class="btn btn-ghost" href="cv/CV_DevOps.pdf" download>
                 Télécharger le CV
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

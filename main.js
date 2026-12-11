@@ -450,4 +450,37 @@
     false
   );
 
+
+  /* Menu déroulant CV : Admin ou DevOps */
+  var cvToggle = document.getElementById('cv-toggle');
+  var cvList = document.getElementById('cv-list');
+
+  function setCvMenu(open) {
+    if (!cvToggle || !cvList) return;
+    cvList.hidden = !open;
+    cvToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (cvToggle && cvList) {
+    cvToggle.addEventListener('click', function (event) {
+      event.stopPropagation();
+      setCvMenu(cvList.hidden);
+    });
+
+    cvList.addEventListener('click', function () {
+      setCvMenu(false);
+    });
+
+    document.addEventListener('click', function (event) {
+      if (!cvList.hidden && !event.target.closest('#cv-menu')) setCvMenu(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !cvList.hidden) {
+        setCvMenu(false);
+        cvToggle.focus();
+      }
+    });
+  }
+
 })();
