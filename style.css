@@ -1874,3 +1874,11 @@ main#contenu > .section-contact .site-footer {
 .cv-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 14px; border-radius: 4px; color: var(--text); font-size: 0.9rem; white-space: nowrap; transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
 .cv-list a:hover, .cv-list a:focus-visible { background: var(--accent-soft); color: var(--accent); }
 @media (max-width: 600px) { .cv-list { min-width: 220px; } }
+
+
+/* ===== Schémas en images (fond clair pour le texte sombre) ===== */
+.arch-fig { display: block; min-width: 520px; max-width: 82%; margin-inline: auto; background: transparent; }
+@media (max-width: 1000px) { .arch-fig { max-width: 70%; } }
+@media (max-width: 600px) { .arch-fig { max-width: none; } }
+.arch-fig img { display: block; width: 100%; height: auto; }
+.arch-fig:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
