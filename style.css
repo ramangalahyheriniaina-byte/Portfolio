@@ -1882,3 +1882,53 @@ main#contenu > .section-contact .site-footer {
 @media (max-width: 600px) { .arch-fig { max-width: none; } }
 .arch-fig img { display: block; width: 100%; height: auto; }
 .arch-fig:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+
+/* ===== Fond de l'accueil : planisphère réseau (images/Fond.png) =====
+   Le globe est poussé vers la droite et vers le bas : il passe derrière la
+   photo et laisse le texte à gauche sur un fond sombre.
+   - taille : "auto 96%" = le globe fait 96 % de la hauteur de l'accueil
+   - position : "90% 85%" = un peu décalé vers la gauche (100 % = collé à droite, 80-100 % vertical = plus bas) */
+.hero-bg::after { display: none; }
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10, 10, 12, 0.6) 0%, rgba(10, 10, 12, 0.28) 45%, rgba(10, 10, 12, 0) 100%),
+    url("images/Fond.png") 90% 85% / auto 96% no-repeat;
+}
+@media (max-width: 800px) {
+  .hero-bg::before {
+    background:
+      linear-gradient(rgba(10, 10, 12, 0.7), rgba(10, 10, 12, 0.7)),
+      url("images/Fond.png") 60% 100% / auto 70% no-repeat;
+  }
+}
+
+/* ===== Fond des sections : réseau lumineux (images/Fond_section.png) =====
+   Projets, Architecture, À propos, Compétences, Contact.
+   Chaque section est elle-même la zone qui défile : le fond est posé sur la
+   section (et non sur un élément à l'intérieur), il reste donc en place et
+   couvre toute la hauteur visible quand on scrolle. */
+main#contenu > section.section {
+  background:
+    linear-gradient(rgba(10, 10, 12, 0.82), rgba(10, 10, 12, 0.82)),
+    url("images/Fond_section.png") center / cover no-repeat;
+}
+@media (max-width: 800px) {
+  main#contenu > section.section {
+    background:
+      linear-gradient(rgba(10, 10, 12, 0.86), rgba(10, 10, 12, 0.86)),
+      url("images/Fond_section.png") center / cover no-repeat;
+  }
+}
+
+
+/* ===== Contact : le pied de page laisse voir le fond (plus de bande opaque) ===== */
+main#contenu > .section-contact {
+  padding-bottom: 0;
+}
+main#contenu > .section-contact .site-footer {
+  background: transparent;
+}
